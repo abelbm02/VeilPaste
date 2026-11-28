@@ -2,118 +2,120 @@
 
 # VeilPaste
 
-**Privacy-first PII, secret & log sanitizer — 100% client-side with zero server uploads.**
+**Sanitizador de logs, PII y secretos enfocado en privacidad — 100% en el navegador, sin subidas al servidor.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-indigo.svg)](LICENSE)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue.svg)](https://www.typescriptlang.org/)
-[![Privacy](https://img.shields.io/badge/Privacy-100%25%20Local-emerald.svg)](#privacy-architecture)
+[![Licencia: MIT](https://img.shields.io/badge/Licencia-MIT-indigo.svg)](LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Listo-blue.svg)](https://www.typescriptlang.org/)
+[![Privacidad](https://img.shields.io/badge/Privacidad-100%25%20Local-emerald.svg)](#arquitectura-de-privacidad)
 
 </div>
 
 ---
 
-## Why VeilPaste?
+## ¿Por qué VeilPaste?
 
-Every day, developers, support engineers, and analysts paste **stack traces, JSON payloads, `.env` snippets, and customer tickets** into Slack, GitHub Issues, Jira, or AI assistants. Doing so risks leaking API keys, JWTs, database URIs, customer emails, credit cards, or internal IP addresses.
+Cada día, desarrolladores, ingenieros de soporte y analistas pegan **stack traces, payloads JSON, fragmentos de `.env` y tickets de clientes** en Slack, GitHub Issues, Jira o asistentes de IA. Al hacerlo, se arriesgan a filtrar claves de API, JWTs, URIs de bases de datos, correos de clientes, tarjetas de crédito o direcciones IP internas.
 
-Generic redaction tools replace everything with `***`, destroying the context needed to debug. **VeilPaste** solves both problems:
+Las herramientas de redacción genéricas lo reemplazan todo con `***`, destruyendo el contexto necesario para depurar. **VeilPaste** resuelve ambos problemas:
 
-- **Consistent Tokenization (`[EMAIL_1]`, `[IP_1]`, `[API_KEY_1]`):** Preserves relationships across logs and payloads so debugging still makes sense.
-- **100% Local & Offline:** Everything runs in your browser. Zero network requests, zero telemetry, zero accounts.
-- **Reversible Unmasking:** Paste back a colleague's or AI's reply referencing `[EMAIL_1]` and restore the original values locally in one click.
-
----
-
-## Key Features
-
-- **17+ Built-in Detectors:** AWS keys (`AKIA...`), GitHub tokens (`ghp_`, `github_pat_`), Stripe keys, Slack tokens, `sk-` API keys, PEM private keys, JWTs, DB connection URIs, URL query secrets, `.env` secret assignments, Emails, IPv4/IPv6, Phone numbers, IBANs, UUIDs, and **Luhn-validated** credit card numbers.
-- **Optional Shannon Entropy Pass:** Catch unknown high-entropy secrets that don't match known prefixes.
-- **Three Masking Modes:**
-  - **Tokens:** `[EMAIL_1]` (consistent & reversible)
-  - **Synthetic:** `user1@example.test`, `192.0.2.27` (RFC-reserved documentation values)
-  - **Redact:** `••••••••`
-- **Interactive Inspector & Allowlist:** Review every detected entity, toggle value visibility against shoulder-surfing, or click **Allow** to ignore false positives.
-- **Custom Regex Rules:** Add, test, and persist your own patterns (e.g., `CUST-\d{6}`) with built-in ReDoS/empty-match safety checks.
-- **Import / Export & Persistence:** Drag & drop `.txt`, `.log`, `.json`, `.env`, or `.csv` files; export sanitized output; import/export rulebooks as JSON; preferences saved in `localStorage`.
-- **Modern SaaS UX:** Light & Dark mode, responsive layout (mobile, tablet, desktop), keyboard shortcut (`Ctrl+Enter` / `Cmd+Enter` to copy), and WCAG-friendly controls.
+- **Tokenización consistente (`[EMAIL_1]`, `[IP_1]`, `[API_KEY_1]`):** Preserva las relaciones entre logs y payloads para que el diagnóstico siga teniendo sentido.
+- **100% Local y sin conexión:** Todo se ejecuta en tu navegador. Sin peticiones de red, sin telemetría, sin cuentas necesarias.
+- **Desenmascarado reversible:** Pega de vuelta la respuesta de un compañero o de una IA con referencias a `[EMAIL_1]` y restaura los valores originales localmente con un clic.
 
 ---
 
-## Screenshots
+## Características principales
 
-> To capture fresh screenshots for your fork or release notes:
-> 1. Run `npm run dev` and open `http://localhost:5173`.
-> 2. Click **Samples → API Error & Stack Trace** to populate realistic test data.
-> 3. Capture both Light and Dark mode views using your browser DevTools (`Ctrl+Shift+P` → *Capture full size screenshot*) and save them under `docs/screenshots/`.
+- **Más de 17 detectores integrados:** Claves de AWS (`AKIA...`), tokens de GitHub (`ghp_`, `github_pat_`), claves de Stripe, tokens de Slack, claves de API `sk-`, claves privadas PEM, JWTs, URIs de bases de datos, secretos en query strings de URLs, asignaciones de secretos en `.env`, emails, IPv4/IPv6, números de teléfono, IBANs, UUIDs y números de tarjeta de crédito **validados con el algoritmo de Luhn**.
+- **Detector de entropía Shannon opcional:** Detecta secretos desconocidos de alta entropía que no coinciden con prefijos conocidos.
+- **Tres modos de enmascarado:**
+  - **Tokens:** `[EMAIL_1]` (consistente y reversible)
+  - **Sintético:** `user1@example.test`, `192.0.2.27` (valores de documentación RFC reservados)
+  - **Redactar:** `••••••••`
+- **Inspector interactivo y lista blanca:** Revisa cada entidad detectada, alterna la visibilidad de los valores para mayor discreción, o haz clic en **Permitir** para ignorar falsos positivos.
+- **Reglas de Regex personalizadas:** Añade, prueba y persiste tus propios patrones (p. ej., `CUST-\d{6}`) con comprobaciones de seguridad integradas contra ReDoS y coincidencias vacías.
+- **Importar / Exportar y persistencia:** Arrastra y suelta archivos `.txt`, `.log`, `.json`, `.env` o `.csv`; exporta la salida sanitizada; importa/exporta configuraciones de reglas como JSON; las preferencias se guardan en `localStorage`.
+- **UX moderna estilo SaaS:** Modo claro y oscuro, diseño responsive (móvil, tablet y escritorio), atajo de teclado (`Ctrl+Enter` / `Cmd+Enter` para copiar) y controles accesibles según WCAG.
 
 ---
 
-## Getting Started
+## Capturas de pantalla
 
-### Prerequisites
+> Para obtener capturas actualizadas para tu fork o notas de versión:
+> 1. Ejecuta `npm run dev` y abre `http://localhost:5173`.
+> 2. Haz clic en **Muestras → API Error & Stack Trace** para cargar datos de prueba realistas.
+> 3. Captura las vistas en modo claro y oscuro usando las DevTools del navegador (`Ctrl+Shift+P` → *Capturar captura de pantalla de tamaño completo*) y guárdalas en `docs/screenshots/`.
 
-- **Node.js** 20+ and **npm** 10+
+---
 
-### Installation
+## Cómo empezar
+
+### Requisitos previos
+
+- **Node.js** 20+ y **npm** 10+
+
+### Instalación
 
 ```bash
-git clone https://github.com/your-username/veilpaste.git
-cd veilpaste
+git clone https://github.com/abelbm02/VeilPaste.git
+cd VeilPaste
 npm install
 ```
 
-### Running Locally
+### Ejecución en local
 
 ```bash
-# Start development server
+# Iniciar el servidor de desarrollo
 npm run dev
 
-# Run unit tests
+# Ejecutar los tests unitarios
 npx vitest run
 
-# Type-check and build for production
+# Verificar tipos y construir para producción
 npm run build
 
-# Preview production build
+# Previsualizar el build de producción
 npm run preview
 ```
 
 ---
 
-## Tech Stack
+## Stack tecnológico
 
-- **Framework:** [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- **Build Tool:** [Vite](https://vite.dev/)
-- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
-- **Icons:** [Lucide React](https://lucide.dev/)
-- **Testing:** [Vitest](https://vitest.dev/)
+| Herramienta | Uso |
+|-------------|-----|
+| [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) | Framework de UI con tipado estricto |
+| [Vite](https://vite.dev/) | Build tool ultrarrápido |
+| [Tailwind CSS v4](https://tailwindcss.com/) | Estilos utility-first |
+| [Lucide React](https://lucide.dev/) | Iconografía consistente |
+| [Vitest](https://vitest.dev/) | Tests unitarios del motor de sanitización |
 
 ---
 
-## Project Structure
+## Estructura del proyecto
 
 ```text
 ├── src/
 │   ├── components/
-│   │   ├── DetectionsPanel.tsx   # Live entity inspector & allowlist actions
-│   │   ├── Header.tsx            # Navigation, privacy badge & theme toggle
-│   │   ├── HighlightedOutput.tsx # Color-coded sanitized preview
-│   │   ├── MaskingToolbar.tsx    # Mode selector, samples & file upload
-│   │   ├── RulesModal.tsx        # Built-in rules, custom regex & config I/O
-│   │   └── UnmaskView.tsx        # Reversible token restoration workspace
+│   │   ├── DetectionsPanel.tsx   # Inspector de entidades y acciones de lista blanca
+│   │   ├── Header.tsx            # Navegación, badge de privacidad y toggle de tema
+│   │   ├── HighlightedOutput.tsx # Vista previa sanitizada con colores por categoría
+│   │   ├── MaskingToolbar.tsx    # Selector de modo, muestras e importación de archivos
+│   │   ├── RulesModal.tsx        # Reglas built-in, regex personalizado y config I/O
+│   │   └── UnmaskView.tsx        # Espacio de trabajo para restaurar tokens reversibles
 │   ├── data/
-│   │   ├── rules.ts              # Built-in secret & PII detection rules
-│   │   └── samples.ts            # 1-click sample payloads
+│   │   ├── rules.ts              # 17+ reglas de detección de secretos y PII
+│   │   └── samples.ts            # 3 payloads de muestra realistas con 1 clic
 │   ├── engine/
-│   │   ├── sanitizer.ts          # Core detection, overlap & masking engine
-│   │   └── sanitizer.test.ts     # Vitest unit test suite
+│   │   ├── sanitizer.ts          # Motor principal: detección, overlaps y enmascarado
+│   │   └── sanitizer.test.ts     # Suite de tests unitarios con Vitest
 │   ├── types/
-│   │   └── sanitizer.ts          # TypeScript domain types
+│   │   └── sanitizer.ts          # Tipos TypeScript del dominio
 │   ├── utils/
-│   │   ├── storage.ts            # localStorage persistence & config parser
-│   │   └── validators.ts         # Luhn check, Shannon entropy & safe regex
-│   ├── App.tsx                   # Main application shell
-│   └── index.css                 # Tailwind CSS configuration
+│   │   ├── storage.ts            # Persistencia en localStorage e importador de config
+│   │   └── validators.ts         # Verificación Luhn, entropía Shannon y regex seguro
+│   ├── App.tsx                   # Shell principal de la aplicación
+│   └── index.css                 # Configuración de Tailwind CSS
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── LICENSE
@@ -122,16 +124,18 @@ npm run preview
 
 ---
 
-## Privacy Architecture
+## Arquitectura de privacidad
 
-VeilPaste has **no backend**. All regex matching, Luhn validation, entropy scoring, and token vaulting run synchronously in your browser's memory. Preferences (theme, custom rules, allowlist) are stored exclusively in your browser's `localStorage`.
+VeilPaste **no tiene backend**. Todo el procesamiento de expresiones regulares, la validación Luhn, el scoring de entropía y el vault de tokens se ejecutan de forma síncrona en la memoria de tu navegador. Las preferencias (tema, reglas personalizadas, lista blanca) se almacenan exclusivamente en el `localStorage` de tu navegador.
+
+**Ningún dato tuyo sale nunca de tu dispositivo.**
 
 ---
 
-## Contributing
+## Contribuir
 
-Contributions are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+¡Las contribuciones son bienvenidas! Por favor, lee [CONTRIBUTING.md](CONTRIBUTING.md) antes de abrir un pull request.
 
-## License
+## Licencia
 
-MIT License — Copyright (c) 2026 **Abel Blanco Muñoz**. See [LICENSE](LICENSE) for details.
+Licencia MIT — Copyright (c) 2026 **Abel Blanco Muñoz**. Ver [LICENSE](LICENSE) para más detalles.
